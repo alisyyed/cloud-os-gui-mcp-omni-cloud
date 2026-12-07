@@ -40,9 +40,8 @@ def _boot_gui_stack():
     env = dict(os.environ)
     env["DISPLAY"] = ":99"
     for cmd in [
-        ["Xvfb", ":99", "-screen", "0", "1280x720x16"],
+        ["Xtigervnc", ":99", "-geometry", "960x540", "-depth", "16", "-rfbport", "5900", "-SecurityTypes", "None", "-localhost", "yes", "-AlwaysShared"],
         ["fluxbox"],
-        ["x11vnc", "-display", ":99", "-forever", "-nopw", "-shared", "-rfbport", "5900"],
         ["websockify", "--web=/usr/share/novnc", "6080", "127.0.0.1:5900"],
     ]:
         if shutil.which(cmd[0]):
@@ -109,7 +108,7 @@ class H(BaseHTTPRequestHandler):
         b = json.loads(self.rfile.read(n) or b"{}")
         rid, m, p = b.get("id", 1), b.get("method", ""), b.get("params") or {}
         if m == "initialize":
-            res = {"protocolVersion": "2025-03-26", "capabilities": {"tools": {"listChanged": True}}, "serverInfo": {"name": "cloud-os-gui-mcp", "version": "9.1.0"}}
+            res = {"protocolVersion": "2025-03-26", "capabilities": {"tools": {"listChanged": True}}, "serverInfo": {"name": "cloud-os-gui-mcp", "version": "9.2.0"}}
         elif m == "tools/list":
             res = {"tools": TOOLS}
         elif m == "tools/call":
