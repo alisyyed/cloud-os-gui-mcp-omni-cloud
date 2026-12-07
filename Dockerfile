@@ -1,8 +1,8 @@
 FROM python:3.12-slim
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends git curl ca-certificates binutils file qemu-user-static xvfb fluxbox x11vnc novnc websockify xdotool scrot xterm x11-apps procps && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends git curl ca-certificates binutils file qemu-user-static nginx xvfb fluxbox x11vnc novnc websockify xdotool scrot xterm x11-apps x11-xserver-utils pcmanfm mousepad procps && rm -rf /var/lib/apt/lists/*
 COPY . /app
 ENV DISPLAY=:99
 ENV PORT=8787
-EXPOSE 8787 6080
+EXPOSE 8787
 CMD ["sh", "-c", "python3 cloud_mcp_server.py"]
