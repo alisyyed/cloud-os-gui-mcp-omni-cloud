@@ -40,7 +40,7 @@ def _boot_gui_stack():
     env = dict(os.environ)
     env["DISPLAY"] = ":99"
     for cmd in [
-        ["Xtigervnc", ":99", "-geometry", "960x540", "-depth", "16", "-rfbport", "5900", "-SecurityTypes", "None", "-localhost", "yes", "-AlwaysShared"],
+        ["Xtigervnc", ":99", "-geometry", "960x540", "-depth", "16", "-rfbport", "5900", "-SecurityTypes", "None", "-localhost", "yes", "-AlwaysShared", "-BlacklistThreshold", "1000000", "-BlacklistTimeout", "0"],
         ["fluxbox"],
         ["websockify", "--web=/usr/share/novnc", "6080", "127.0.0.1:5900"],
     ]:
