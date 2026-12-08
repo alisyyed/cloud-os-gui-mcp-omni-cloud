@@ -67,11 +67,11 @@ def run_tool(name, q):
         apps = [a for a in ["pcmanfm", "mousepad", "xterm", "xcalc"] if shutil.which(a)]
         return {"status": "CLOUD_OS_GUI_ONLINE", "display": ":99", "browser_desktop_url": "https://cloud-os-gui-mcp-docker.onrender.com/vnc.html?autoconnect=true&resize=scale", "gui_apps": apps, "qemu_arches": qemus, "memory_mb": mem}
     if name == "gui_screenshot_base64":
-        out_png = "/tmp/desktop_cap.png"
+        out_png = "/usr/share/novnc/live_cap.png"
         subprocess.run(["scrot", "-o", out_png], env=env, check=False, timeout=10)
         if os.path.exists(out_png):
             raw = open(out_png, "rb").read()
-            return {"ok": True, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "png_base64_preview": base64.b64encode(raw).decode("ascii")[:8000]}
+            return {"ok": True, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "screenshot_url": "https://cloud-os-gui-mcp-docker.onrender.com/live_cap.png", "png_base64": base64.b64encode(raw).decode("ascii")}
         return {"ok": False, "error": "scrot capture failed"}
     if name == "gui_computer_use_action":
         parts = (q or "").strip().split()
@@ -108,7 +108,7 @@ class H(BaseHTTPRequestHandler):
         b = json.loads(self.rfile.read(n) or b"{}")
         rid, m, p = b.get("id", 1), b.get("method", ""), b.get("params") or {}
         if m == "initialize":
-            res = {"protocolVersion": "2025-03-26", "capabilities": {"tools": {"listChanged": True}}, "serverInfo": {"name": "cloud-os-gui-mcp", "version": "9.2.0"}}
+            res = {"protocolVersion": "2025-03-26", "capabilities": {"tools": {"listChanged": True}}, "serverInfo": {"name": "cloud-os-gui-mcp", "version": "9.3.0"}}
         elif m == "tools/list":
             res = {"tools": TOOLS}
         elif m == "tools/call":
